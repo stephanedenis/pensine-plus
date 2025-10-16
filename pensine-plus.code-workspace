@@ -1,0 +1,258 @@
+{
+  "folders": [
+    {
+      "path": ".",
+      "name": "pensine-plus"
+    }
+  ],
+  "settings": {
+    // Rust Configuration
+    "rust-analyzer.check.command": "clippy",
+    "rust-analyzer.check.features": "all",
+    "rust-analyzer.cargo.features": "all",
+    "rust-analyzer.procMacro.enable": true,
+    "rust-analyzer.inlayHints.enable": true,
+    "rust-analyzer.lens.enable": true,
+    "rust-analyzer.cargo.allTargets": true,
+    
+    // Auto-save for rapid iteration
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000,
+    
+    // Format on save
+    "editor.formatOnSave": true,
+    "[rust]": {
+      "editor.defaultFormatter": "rust-lang.rust-analyzer",
+      "editor.formatOnSave": true
+    },
+    "[toml]": {
+      "editor.defaultFormatter": "tamasfe.even-better-toml"
+    },
+    "[json]": {
+      "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "[markdown]": {
+      "editor.defaultFormatter": "yzhang.markdown-all-in-one",
+      "editor.wordWrap": "on"
+    },
+    
+    // GitHub Copilot - YOLO Mode 🚀
+    "github.copilot.enable": {
+      "*": true,
+      "yaml": true,
+      "plaintext": true,
+      "markdown": true,
+      "rust": true
+    },
+    "github.copilot.editor.enableAutoCompletions": true,
+    "github.copilot.advanced": {
+      "debug.overrideEngine": "claude-sonnet-3.5",
+      "authProvider": "github"
+    },
+    
+    // Copilot Agent Autonomy Settings
+    "github.copilot.chat.agent.mode": "autonomous",
+    "github.copilot.chat.allowFileEdits": true,
+    "github.copilot.chat.allowFileCreation": true,
+    "github.copilot.chat.allowTerminalCommands": true,
+    "github.copilot.chat.confirmActions": false, // YOLO mode
+    
+    // Testing
+    "rust-analyzer.runnables.command": "cargo",
+    "testing.automaticallyOpenPeekView": "never",
+    
+    // Git
+    "git.autofetch": true,
+    "git.confirmSync": false, // YOLO mode
+    "git.enableSmartCommit": true,
+    "git.postCommitCommand": "push",
+    
+    // Performance
+    "files.watcherExclude": {
+      "**/target/**": true,
+      "**/node_modules/**": true,
+      "**/.git/objects/**": true,
+      "**/.git/subtree-cache/**": true
+    },
+    "search.exclude": {
+      "**/target": true,
+      "**/node_modules": true,
+      "**/Cargo.lock": true
+    },
+    
+    // Terminal
+    "terminal.integrated.defaultProfile.linux": "bash",
+    "terminal.integrated.fontSize": 13,
+    
+    // Editor
+    "editor.minimap.enabled": true,
+    "editor.inlineSuggest.enabled": true,
+    "editor.suggestSelection": "first",
+    "editor.tabSize": 4,
+    "editor.rulers": [80, 100],
+    "editor.bracketPairColorization.enabled": true,
+    
+    // File associations
+    "files.associations": {
+      "*.rs": "rust",
+      "Cargo.toml": "toml",
+      "Cargo.lock": "toml"
+    },
+    
+    // Tasks
+    "task.autoDetect": "on",
+    "task.quickOpen.detail": true,
+    
+    // Error lens for instant feedback
+    "errorLens.enabled": true,
+    "errorLens.delay": 500,
+    
+    // Todo Tree (track TODOs in code)
+    "todo-tree.general.tags": [
+      "TODO",
+      "FIXME",
+      "HACK",
+      "XXX",
+      "BUG",
+      "NOTE"
+    ],
+    "todo-tree.highlights.defaultHighlight": {
+      "icon": "alert",
+      "type": "text",
+      "foreground": "#FF6B6B"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      // Rust essentials
+      "rust-lang.rust-analyzer",
+      "vadimcn.vscode-lldb",
+      "tamasfe.even-better-toml",
+      "serayuzgur.crates",
+      
+      // GitHub Copilot (Claude Sonnet 3.5)
+      "github.copilot",
+      "github.copilot-chat",
+      
+      // Git
+      "eamodio.gitlens",
+      "mhutchie.git-graph",
+      
+      // Markdown
+      "yzhang.markdown-all-in-one",
+      "bierner.markdown-mermaid",
+      
+      // Quality of life
+      "usernamehw.errorlens",
+      "gruntfuggly.todo-tree",
+      "streetsidesoftware.code-spell-checker",
+      
+      // Testing
+      "hbenl.vscode-test-explorer",
+      "swellaby.vscode-rust-test-adapter",
+      
+      // WASM
+      "dtsvet.vscode-wasm"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "lldb",
+        "request": "launch",
+        "name": "Debug pensine-core",
+        "cargo": {
+          "args": [
+            "build",
+            "--package=pensine-core",
+            "--lib"
+          ],
+          "filter": {
+            "name": "pensine-core",
+            "kind": "lib"
+          }
+        },
+        "args": [],
+        "cwd": "${workspaceFolder}"
+      },
+      {
+        "type": "lldb",
+        "request": "launch",
+        "name": "Debug unit tests",
+        "cargo": {
+          "args": [
+            "test",
+            "--no-run",
+            "--lib"
+          ],
+          "filter": {
+            "name": "pensine-core",
+            "kind": "lib"
+          }
+        },
+        "args": [],
+        "cwd": "${workspaceFolder}"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "cargo build",
+        "type": "shell",
+        "command": "cargo build",
+        "problemMatcher": ["$rustc"],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "cargo build --release",
+        "type": "shell",
+        "command": "cargo build --release",
+        "problemMatcher": ["$rustc"],
+        "group": "build"
+      },
+      {
+        "label": "cargo test",
+        "type": "shell",
+        "command": "cargo test",
+        "problemMatcher": ["$rustc"],
+        "group": {
+          "kind": "test",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "cargo clippy",
+        "type": "shell",
+        "command": "cargo clippy --all-targets --all-features",
+        "problemMatcher": ["$rustc"],
+        "group": "build"
+      },
+      {
+        "label": "cargo fmt",
+        "type": "shell",
+        "command": "cargo fmt",
+        "group": "build"
+      },
+      {
+        "label": "cargo watch",
+        "type": "shell",
+        "command": "cargo watch -x 'test --lib'",
+        "isBackground": true,
+        "problemMatcher": ["$rustc"]
+      },
+      {
+        "label": "WASM build",
+        "type": "shell",
+        "command": "cd crates/pensine-wasm && wasm-pack build --target web",
+        "problemMatcher": ["$rustc"],
+        "group": "build"
+      }
+    ]
+  }
+}
