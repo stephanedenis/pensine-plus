@@ -1,0 +1,29 @@
+[package]
+name = "pensine-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+# Markdown parsing
+pulldown-cmark = "0.10"
+
+# DateTime
+chrono = { version = "0.4", features = ["serde"] }
+
+# UUID
+uuid = { version = "1.6", features = ["v4", "serde"] }
+
+# Regex for wiki-links
+regex = "1.10"
+
+[dev-dependencies]
+proptest.workspace = true

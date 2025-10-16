@@ -1,0 +1,16 @@
+[package]
+name = "pensine-wasm"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pensine-core = { path = "../pensine-core" }
+wasm-bindgen = { workspace = true }
+serde-wasm-bindgen = "0.6"
+wasm-bindgen-futures = "0.4"
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"

@@ -1,0 +1,11 @@
+[package]
+name = "pensine-sync"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+pensine-git = { path = "../pensine-git" }
+tokio = { workspace = true, features = ["full"] }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+notify = "6.1"
